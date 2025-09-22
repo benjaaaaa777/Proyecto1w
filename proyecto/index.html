@@ -1,0 +1,58 @@
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PN2BVCTF');</script>
+<!-- End Google Tag Manager -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Iniciar Sesión</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <script defer src="js/login.js"></script>
+</head>
+<body class="login-page">
+  <main class="center-wrapper">
+    <section class="card">
+      <h1 class="title">Iniciar Sesión</h1>
+
+      <form id="login-form" autocomplete="off" novalidate>
+        <label class="field">
+          <span>Usuario</span>
+          <input id="username" name="username" type="text" required placeholder="Usuario" />
+        </label>
+
+        <label class="field">
+          <span>Contraseña</span>
+          <input id="password" name="password" type="password" required placeholder="Contraseña" />
+        </label>
+
+        <button type="submit" class="btn">Entrar</button>
+
+        <p id="error" class="error" aria-live="polite" hidden>
+          Usuario o contraseña incorrectos.
+        </p>
+        <p>Veces que han iniciado sesión: <span id="contador">0</span></p>
+
+<script>
+const namespace = "proyecto";
+const key = "login";
+
+// "hit" incrementa el contador en +1 automáticamente
+fetch(`https://api.countapi.xyz/hit/${namespace}/${key}`)
+  .then(res => res.json())
+  .then(data => {
+    document.getElementById("contador").textContent = data.value;
+  })
+  .catch(err => console.error("Error con contador:", err));
+</script>
+
+
+      </form>
+    </section>
+  </main>
+</body>
+</html>

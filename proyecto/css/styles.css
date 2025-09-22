@@ -1,0 +1,440 @@
+/* ---------- Reset sencillo ---------- */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+
+/* ---------- Tipografía base ---------- */
+:root {
+  --bg-black: #0c0c0c;
+  --card-bg: rgba(255, 255, 255, 0.06);
+  --card-border: rgba(255, 255, 255, 0.2);
+  --text: #f3f3f3;
+  --accent: #ff7bd8; /* acento suave para botones */
+  --love-bg: #f9dfe7; /* rosado palo de rosa */
+}
+
+/* ---------- Layout centrado ---------- */
+.center-wrapper {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+/* ---------- Página de login (fondo negro) ---------- */
+.login-page {
+  background: radial-gradient(80rem 60rem at 20% -10%, #111 8%, transparent 40%),
+              radial-gradient(80rem 60rem at 120% 110%, #111 8%, transparent 40%),
+              var(--bg-black);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif;
+}
+
+/* Tarjeta de login (glassmorphism leve) */
+.card {
+  width: min(480px, 92vw);
+  padding: 28px 24px;
+  background: var(--card-bg);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--card-border);
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.35);
+}
+
+.title {
+  margin: 0 0 18px;
+  font-size: 1.6rem;
+  font-weight: 600;
+  text-align: center;
+  color: #f3f3f3;
+}
+
+.subtitle { 
+  display: none; /* ya no necesitamos subtítulo */
+}
+
+/* Campos */
+.field { display: grid; gap: 8px; margin: 12px 0; }
+.field span { font-size: .95rem; color: #ddd; }
+.field input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid #2a2a2a;
+  background: #111;
+  color: #fff;
+  outline: none;
+}
+.field input:focus {
+  border-color: #444;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.06);
+}
+
+/* Botón */
+.btn {
+  width: 100%;
+  margin-top: 14px;
+  padding: 12px 14px;
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--accent), #ffbde8);
+  color: #1a1a1a;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform .05s ease, filter .2s ease;
+}
+.btn:active { transform: translateY(1px); }
+.btn:hover { filter: brightness(1.05); }
+
+.error {
+  margin-top: 10px;
+  color: #ff9ba7;
+  font-size: .95rem;
+}
+
+/* ---------- Página secreta (fondo rosado con corazones) ---------- */
+.love-page {
+  /* color base */
+  background-color: var(--love-bg);
+
+  /* patrón de corazones con SVG embebido (suave y repetido) */
+  background-image: url("data:image/svg+xml;utf8,\
+<svg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'>\
+  <g fill='%23f06292' fill-opacity='0.18'>\
+    <path d='M28 44s-12.8-8.1-19-15.1C4 23.1 5.3 16.3 10 13.6c3.9-2.3 9.1-1 12.2 2.2 3.1-3.2 8.3-4.5 12.2-2.2 4.7 2.7 6 9.5 1 15.3C40.8 35.9 28 44 28 44z'/>\
+  </g>\
+</svg>");
+  background-repeat: repeat;
+  background-size: 56px 56px;
+
+  font-family: ui-rounded, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: #5a2742;
+  min-height: 100dvh;
+  margin: 0;
+}
+
+.love-container {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 24px;
+}
+
+.love-title {
+  font-size: clamp(2rem, 5vw, 3rem);
+  margin: 0 0 10px;
+}
+
+.love-text {
+  font-size: clamp(1rem, 2.8vw, 1.15rem);
+  opacity: .9;
+  max-width: 60ch;
+  margin: 0 auto 18px;
+}
+
+.love-photo {
+  max-width: min(680px, 92vw);
+  border-radius: 18px;
+  box-shadow: 0 16px 40px rgba(90, 39, 66, 0.25);
+  border: 2px solid rgba(255,255,255,.55);
+}
+
+/* ---------- Mensajito flotante ---------- */
+.mensaje {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #fff;
+  padding: 24px 28px;
+  border-radius: 16px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+  max-width: 320px;
+  text-align: center;
+  font-size: 1.1rem;
+  color: #5a2742;
+  animation: aparecer 0.5s ease;
+  z-index: 9999; /* <— añade esto */
+}
+
+.mensaje p {
+  margin: 0;
+  line-height: 1.4;
+}
+
+.cerrar {
+  position: absolute;
+  top: 6px;
+  right: 10px;
+  border: none;
+  background: transparent;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #888;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.cerrar:hover {
+  color: #d33;
+}
+
+/* Animación suave */
+@keyframes aparecer {
+  from { opacity: 0; transform: translate(-50%, -60%); }
+  to   { opacity: 1; transform: translate(-50%, -50%); }
+}
+
+/* ---------- Libro ---------- */
+.libro {
+  max-width: 800px;       /* más ancho */
+  min-height: 500px;      /* más alto */
+  margin: 40px auto;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 12px 35px rgba(0,0,0,0.25);
+  padding: 40px;
+  text-align: left;
+  animation: aparecer 0.6s ease;
+}
+
+.pagina {
+  display: none;
+}
+
+.pagina.active {
+  display: block;
+}
+
+.pagina h2 {
+  margin-top: 0;
+  color: #d63384;
+  font-size: 1.5rem;
+  text-align: center;
+}
+
+.pagina p {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: #333;
+  white-space: pre-line;  /* respeta saltos de línea */
+}
+
+/* ---------- Botones debajo del libro ---------- */
+.controles {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.btn-control {
+  border: none;
+  background: #f06292;
+  color: #fff;
+  padding: 12px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background 0.3s ease;
+}
+
+.btn-control:hover {
+  background: #d63384;
+}
+
+#controles[hidden] {
+  display: none !important;
+}
+
+/* ---------- Galería de fotos en página ---------- */
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* 2 columnas */
+  grid-gap: 16px;
+  margin-top: 20px;
+}
+
+.galeria img {
+  width: 100%;          /* ocupa el ancho de la celda */
+  height: auto;         /* deja que la altura se ajuste automáticamente */
+  object-fit: contain;  /* la imagen se ajusta completa sin recortarse */
+  border-radius: 12px;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+  background: #fff;     /* un fondo blanco por si la foto no llena la celda */
+  padding: 4px;         /* opcional, deja un borde blanco fino */
+}
+
+.ramo {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  max-width: 500px;
+  margin: 30px auto;
+}
+
+.flor {
+  font-size: 3rem;      /* tamaño grande de la flor */
+  animation: balanceo 3s ease-in-out infinite alternate;
+}
+
+@keyframes balanceo {
+  from { transform: rotate(-8deg); }
+  to   { transform: rotate(8deg); }
+}
+
+/* ===== Ramo de girasoles (solo CSS) ===== */
+
+.ramo-title{
+  text-align:center;
+  color:#d63384;
+  margin:0 0 10px;
+}
+
+.bouquet-message{
+  text-align:center;
+  margin-top:12px;
+  color:#d63384;
+  font-weight:600;
+}
+
+/* Contenedor del ramo dentro de la página blanca */
+#bouquet.bouquet{
+  position: relative;
+  height: 360px;          /* alto del ramo en la hoja */
+  max-width: 700px;
+  margin: 10px auto 0;
+  overflow: hidden;
+}
+
+/* Cada flor */
+#bouquet .flower{
+  position: absolute;
+  bottom: 50px;
+  transform-origin: bottom center;
+  animation: sway 4s ease-in-out infinite alternate;
+}
+
+/* Posiciones de 3 flores (puedes duplicar y ajustar left %) */
+#bouquet .f1{ left: 18%; animation-delay: .2s;}
+#bouquet .f2{ left: 48%; animation-delay: .4s;}
+#bouquet .f3{ left: 78%; animation-delay: .1s;}
+
+/* Tallo */
+#bouquet .flower .stem{
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 6px;
+  height: 250px;
+  background: #3b7a2a;
+  transform: translateX(-50%);
+  border-radius: 4px;
+}
+
+/* Hojas */
+#bouquet .flower .leaf{
+  position: absolute;
+  width: 70px;
+  height: 28px;
+  background: #3b7a2a;
+  top: 160px;
+  border-radius: 28px 0 28px 0;
+}
+#bouquet .flower .leaf.l1{ left: -60px; transform: rotate(-35deg); }
+#bouquet .flower .leaf.l2{ right: -60px; transform: rotate(145deg); }
+
+/* Cabeza del girasol: pétalos amarillos + centro marrón */
+#bouquet .flower .head{
+  position: absolute;
+  bottom: 230px;
+  left: 50%;
+  width: 120px;
+  height: 120px;
+  transform: translateX(-50%);
+}
+#bouquet .flower .head::before{
+  content:"";
+  position:absolute; inset:0; border-radius:50%;
+  /* centro marrón + 8 pétalos radial-gradient */
+  background:
+    radial-gradient(circle at 50% 50%, #6f441d 0 30px, transparent 30px),
+    radial-gradient(circle at 50%   0%, #facc15 16px, transparent 17px),
+    radial-gradient(circle at 86%  25%, #facc15 16px, transparent 17px),
+    radial-gradient(circle at 100% 50%, #facc15 16px, transparent 17px),
+    radial-gradient(circle at 86%  75%, #facc15 16px, transparent 17px),
+    radial-gradient(circle at 50% 100%, #facc15 16px, transparent 17px),
+    radial-gradient(circle at 14%  75%, #facc15 16px, transparent 17px),
+    radial-gradient(circle at 0%   50%, #facc15 16px, transparent 17px),
+    radial-gradient(circle at 14%  25%, #facc15 16px, transparent 17px);
+  animation: bloom .9s ease both;
+}
+
+/* Césped */
+#bouquet .grass{
+  position:absolute;
+  left:0; right:0; bottom:0;
+  height: 60px;
+  background: linear-gradient(#2f6f25, #21511a);
+  border-radius: 6px 6px 0 0;
+}
+
+/* Animaciones */
+@keyframes sway{
+  from{ transform: rotate(-4deg); }
+  to{   transform: rotate(4deg); }
+}
+@keyframes bloom{
+  from{ transform: scale(.6); filter:brightness(.9); }
+  to{   transform: scale(1);   filter:brightness(1); }
+}
+
+/* Ajustes responsive */
+@media (max-width: 600px){
+  #bouquet.bouquet{ height: 300px; }
+  #bouquet .flower .head{ width: 96px; height: 96px; bottom: 210px; }
+  #bouquet .flower .stem{ height: 210px; }
+  #bouquet .flower .leaf{ width: 56px; height: 24px; top: 140px; }
+}
+
+.botones-opcion {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.btn-choice {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #f06292, #ffbde8);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.1s ease, filter 0.2s ease;
+}
+
+.btn-choice:hover {
+  filter: brightness(1.1);
+}
+.btn-choice:active {
+  transform: scale(0.95);
+}
+
+/* Mensajes */
+.mensaje-opcion {
+  margin-top: 25px;
+  padding: 20px;
+  background: #fff0f6;
+  border: 2px solid #f06292;
+  border-radius: 12px;
+  text-align: center;
+  font-size: 1.1rem;
+  color: #5a2742;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+  animation: aparecer 0.5s ease;
+}
+
